@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         channels: __DIR__.'/../routes/channels.php',
         health: '/up',
     )
+    ->withSchedule(function (\Illuminate\Console\Scheduling\Schedule $schedule) {
+        $schedule->command('auctions:start-scheduled-auctions')->everyMinute();
+        $schedule->command('auctions:close-ended-auctions')->everyMinute();
+    })
     ->withMiddleware(function (Middleware $middleware): void {
         //
     })
