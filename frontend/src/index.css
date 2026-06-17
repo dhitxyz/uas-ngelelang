@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Uni Neue";
+  src: url("https://db.onlinewebfonts.com/t/2e1c92a96bf780b95914a597b823fc17.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/2e1c92a96bf780b95914a597b823fc17.woff") format("woff");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uni Neue";
+  src: url("https://db.onlinewebfonts.com/t/f50d8d817862fcf9a8c9d8615cd345c3.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/f50d8d817862fcf9a8c9d8615cd345c3.woff") format("woff");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Uni Neue', 'Outfit', sans-serif;
+
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #172554;
+  --color-accent: #00aa5b;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #1e3a8a;
+  --color-blue-700: #172554;
+  --color-blue-800: #0f172a;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8fafc;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --card-border: #e2e8f0;
+
+  --animate-float-up-fade: floatUpFade 2s ease-out forwards;
+  --animate-float-up-detail: floatUpDetail 2s ease-out forwards;
+  --animate-slide-in: slideIn 0.3s ease-out;
+  --animate-slide-down-fade: slideDownFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shrink-progress: shrinkProgress 6s linear forwards;
+  --animate-modal-scale-in: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes floatUpFade {
+    0% {
+      transform: translateY(0) scale(0.4) rotate(0deg);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+      transform: translateY(-20px) scale(1.2) rotate(5deg);
+    }
+
+    100% {
+      transform: translateY(-280px) scale(0.7) rotate(-15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes floatUpDetail {
+    0% {
+      transform: translateY(0) scale(0.5);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 1;
+      transform: translateY(-15px) scale(1.2);
+    }
+
+    100% {
+      transform: translateY(-280px) scale(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideDownFade {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes shrinkProgress {
+    from {
+      width: 100%;
+    }
+
+    to {
+      width: 0%;
+    }
+  }
+
+  @keyframes modalScaleIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+body {
+  @apply bg-white text-slate-900 font-sans antialiased min-h-screen overflow-x-hidden;
+}
+
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-blue-600;
+}
+
+.chat-slide-enter-active,
+.chat-slide-leave-active {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease-out;
+  transform-origin: right bottom;
+}
+
+.chat-slide-enter-from,
+.chat-slide-leave-to {
+  transform: scale(0.05);
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+
+  .chat-slide-enter-active,
+  .chat-slide-leave-active {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .chat-slide-enter-from,
+  .chat-slide-leave-to {
+    transform: translateY(100%) scale(1) !important;
+    opacity: 1 !important;
+  }
+}
