@@ -39,4 +39,4 @@ ENTRYPOINT ["/var/www/docker-entrypoint.sh"]
 EXPOSE 8000
 EXPOSE 8080
 
-CMD ["sh", "-c", "php artisan queue:work --tries=1 & php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+CMD ["sh", "-c", "php artisan queue:work --tries=1 --sleep=1 & php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
