@@ -218,9 +218,9 @@ Gunakan akun di bawah ini untuk menguji fungsionalitas multi-user lelang:
 
 ## 🗺️ Skema Basis Data (ERD)
 
-🔗 **[Lihat ERD di dbdiagram.io](_https://dbdiagram.io/d/ngelelang-erd-6a2f9ea75c789b8acb82f889_)**
+🔗 **[Lihat ERD di dbdiagram.io](https://dbdiagram.io/d/ngelelang-erd-6a2f9ea75c789b8acb82f889)**
 
-> Diagram juga tersedia dalam format DBML dan ASCII di bawah ini.
+> Diagram juga tersedia dalam format DBML.
 
 ### DBML Schema
 
