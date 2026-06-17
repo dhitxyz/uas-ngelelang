@@ -5,13 +5,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => array_merge(
-        [
-            'http://localhost:5173',
-            'http://127.0.0.1:5173',
-        ],
-        array_filter(explode(',', env('FRONTEND_URL', '')))
-    ),
+    'allowed_origins' => [
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        'https://ngelelang.my.id',
+        'https://ngelelang.vercel.app',
+    ],
 
     'allowed_origins_patterns' => [],
 
