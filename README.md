@@ -70,7 +70,7 @@ cd ngelelang
    QUEUE_CONNECTION=database
 
    REVERB_APP_ID=my-app
-   REVERB_APP_KEY=4izj854angz7wvff1oes
+   REVERB_APP_KEY=n5p9nkh8jrm25iz9h8dp
    REVERB_APP_SECRET=my-app-secret
    REVERB_HOST=127.0.0.1
    REVERB_PORT=8080
